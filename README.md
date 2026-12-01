@@ -1,5 +1,7 @@
 # permission_saas_audit
 
+[![CI](https://github.com/Permission-SaaS/permission_saas_audit/actions/workflows/push-ci.yml/badge.svg)](https://github.com/Permission-SaaS/permission_saas_audit/actions/workflows/push-ci.yml)
+
 Serviço de trilha de auditoria do **Permission SaaS** (`audit-service`, porta 8081), extraído do
 monolito modular como serviço independente. Tem banco próprio (`audit_db`), grava os eventos que
 chegam pela fila `audit.events` do RabbitMQ (ou por `POST`) e responde às consultas em
@@ -31,7 +33,9 @@ Swagger UI: http://localhost:8081/swagger-ui/index.html. Cada evento gravado tam
 ./mvnw clean package
 ```
 
-O serviço ainda não tem testes automatizados.
+O serviço ainda não tem testes automatizados. O CI ([GitHub Actions](.github/workflows/push-ci.yml))
+roda o `./mvnw -B verify` com o Java 21 a cada push, em qualquer branch: por enquanto, ele confere que
+o projeto compila e monta o `.jar`.
 
 ## Documentação
 
